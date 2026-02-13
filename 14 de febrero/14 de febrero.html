@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>𝓼𝓪𝓷 𝓿𝓪𝓵𝓮𝓷𝓽𝓲𝓷 💖</title>
+
+<style>
+    
+body{
+    text-align:center;
+    font-family: 'Century Gothic', sans-serif;
+    background: linear-gradient(135deg, #ff0080, #ff4d88, #ff66cc, #cc00ff);
+    background-size: 400% 400%;
+    animation: fondoAnimado 8s ease infinite;
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Animación del fondo */
+@keyframes fondoAnimado{
+    0%{background-position: 0% 50%;}
+    50%{background-position: 100% 50%;}
+    100%{background-position: 0% 50%;}
+}
+
+h1{
+    font-size:clamp(24px, 5vw, 40px);
+    color:white;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Botones */
+button{
+    padding:15px 35px;
+    font-size:clamp(16px, 4vw, 22px);
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    margin:20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#yes{
+    background: linear-gradient(45deg, #ff4d88, #ff99cc);
+    color:white;
+    font-size:25px;
+}
+
+#no{
+    background: linear-gradient(45deg, #666, #999);
+    color:white;
+}
+
+@media (hover: hover){
+    button:hover{
+        transform: scale(1.1);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+}
+
+button:active{
+    transform: scale(0.95);
+}
+
+/* 💖 Corazones estilo TikTok */
+.heart{
+    position: fixed;
+    bottom: -50px;
+    color: rgba(255, 77, 136, 0.7);
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp{
+    0%{
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+.saludo{
+    font-family: 'Berlin Sans FB', cursive;
+    font-size: clamp(30px, 8vw, 75px);
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+<h2 class="saludo">Hey Zabiera</h2>
+<h1>¿Zabiera, quieres ser mi San Valentín?</h1>
+
+<button id="yes">Sí 💕</button>
+<button id="no">No </button>
+
+<script>
+
+let yesBtn = document.getElementById("yes");
+let noBtn = document.getElementById("no");
+
+let size = 25;
+let mensajesSi = [
+    "Dale sí 🥺",
+    "Vamos sí 💖",
+    "Di que sí 😘",
+    "Solo sí 💕",
+    "No seas mala 😢",
+    "Porfaaa sí 💘"
+];
+
+let contador = 0;
+
+/* 💗 GENERADOR DE CORAZONES */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    let hearts = ["💗","💖","💘","💜","💓","💞"];
+heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+let colors = [
+    "#ffb6d9",  // rosa claro
+    "#ff99cc",  // rosa suave
+    "#ff4d6d",  // rojizo romántico
+    "#ff66a3",  // rosa intenso
+    "#c77dff",  // violeta suave
+    "#d291ff"   // violeta claro
+];
+
+heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+
+}, 300);
+
+
+/* Botón NO hace crecer el SÍ */
+noBtn.addEventListener("click", function(){
+    size += 15;
+    yesBtn.style.fontSize = size + "px";
+    // Cambiar texto del botón Sí
+    yesBtn.innerHTML = mensajesSi[contador % mensajesSi.length];
+    contador++;
+});
+
+
+/* Botón SÍ */
+yesBtn.addEventListener("click", function(){
+
+    document.body.innerHTML = `
+    <!-- 🎥 Video fondo -->
+    <video autoplay muted loop id="bgVideo">
+        <source src="YTDown.com_YouTube_Fuegos-artificiales-simulacion-Fondo-par_Media_mD7oQjuGjFM_001_1080p.mp4" type="video/mp4">
+    </video>
+
+    <!-- 🎵 Música -->
+    <video autoplay loop id="musicVideo" style="display:none;">
+        <source src="YTDown.com_Shorts_Pasilyo-Sunkissed-Lola_Media_kRrI55FjVls_001_1080p.mp4" type="video/mp4">
+    </video>
+
+    <div class="mensaje">
+        <h1>Sabía que dirías que sí, Zabiera <br>Te amo muchísimo </h1>
+    </div>
+
+    <!-- 💕 GIF romántico -->
+        <img src="88149b0400750578f4d07d9bc3fb0fee.gif" class="gifFinal">
+    </div>
+
+    `;
+
+    document.getElementById("musicVideo").play();
+
+    let style = document.createElement("style");
+    style.innerHTML = `
+         body{
+            margin:0;
+            overflow:hidden;
+        }
+
+        #bgVideo{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            object-fit: cover;
+        }
+
+        .mensaje{
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 8px black;
+            font-size: clamp(24px, 5vw, 40px);
+            font-family: 'Brush Script MT', cursive;
+        }
+
+            .gifFinal{
+            width: clamp(300px, 50vw, 400px);
+            margin-top: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+    `;
+    document.head.appendChild(style);
+});
+
+</script>
+
+</body>
+</html>
